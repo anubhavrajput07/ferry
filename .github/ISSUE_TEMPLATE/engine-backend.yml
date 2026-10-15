@@ -1,0 +1,26 @@
+name: 🧩 Engine backend
+description: Propose or discuss running a game engine on iPhone
+title: "[Engine] "
+labels: ["engine"]
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Engine
+      placeholder: e.g. Ren'Py 8, Godot 3.5, FNA
+    validations:
+      required: true
+  - type: textarea
+    id: games
+    attributes:
+      label: Example games on Steam
+  - type: textarea
+    id: ios
+    attributes:
+      label: Does it run on iOS today?
+      description: Official iOS export, community ports, licensing, and whether it needs a JIT.
+  - type: textarea
+    id: detect
+    attributes:
+      label: How to recognize it on disk
+      description: Files or magic bytes that identify games using this engine.

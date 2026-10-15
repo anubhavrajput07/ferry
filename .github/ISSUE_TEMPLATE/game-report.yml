@@ -1,0 +1,38 @@
+name: 🎮 Game report
+description: Tell us what the scanner found, or how a game runs on your iPhone
+title: "[Game] "
+labels: ["game-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Run this in `companion/` and paste the output below:
+        ```
+        cargo run --release -- scan --all --markdown
+        ```
+        One report per library is fine. You don't need one issue per game.
+  - type: textarea
+    id: scan
+    attributes:
+      label: Scanner output
+      description: Paste the markdown table from `ferry scan --all --markdown`.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Anything detected wrong?
+      description: Games where the engine is wrong or shows as "Unrecognized" but you know the engine. These reports are the most useful.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options: [Windows, macOS, Linux, Steam Deck]
+    validations:
+      required: true
+  - type: textarea
+    id: iphone
+    attributes:
+      label: Played it on iPhone? (once the player app exists)
+      description: Game, iPhone model, iOS version, and how it ran (playable / issues / broken).
