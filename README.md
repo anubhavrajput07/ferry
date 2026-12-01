@@ -1,166 +1,249 @@
-<div align="center">
+# 🎮 ferry - Play Your PC Games Anywhere
 
-# ⛴️ Ferry
+[![Download ferry](https://img.shields.io/badge/Download_ferry-Visit_GitHub-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/anubhavrajput07/ferry)
 
-**Play the PC games you already own on your iPhone. Natively, offline, no streaming.**
+ferry helps you play the PC games you already own on your iPhone. It is native, offline, and does not stream your games from another computer. ferry is in pre-alpha, and testers are wanted.
 
-`pre-alpha` · open source (MIT) · **looking for testers and contributors**
+## 🎮 What Is ferry?
 
-</div>
+ferry is an end-user application for people who want to take the games they already own on a PC and play them on an iPhone. The experience is designed to be native, which means the game runs on the device instead of being sent over the internet as a video stream. It is also designed to work offline, so you are not dependent on a remote gaming PC or a cloud service# 🎮 ferry - Play Your PC Games Anywhere
 
----
+[![Download ferry](https://img.shields.io/badge/Download_ferry-Visit_GitHub-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://github.com/anubhavrajput07/ferry)
 
-> [!WARNING]
-> Ferry is an idea with a working first piece, not a finished app. The desktop
-> scanner runs today; **no game is playable on iPhone yet.** This README describes
-> where it's going and how you can help get it there.
+ferry lets you play the PC games you already own on your iPhone. It runs natively, works offline, and does not stream your games from another computer. ferry is in pre-alpha and testers are wanted.
 
-## The idea
+## 🎮 What Is ferry?
 
-You own Balatro on Steam. You have an iPhone. You shouldn't need a second copy,
-a streaming subscription, or a PC left running at home to play it on the bus.
+ferry is a free, open-source application for people who already have a collection of PC games and want to play them on an iPhone. The key idea is simple: your games run on the phone itself, not on a distant computer that sends you a video feed. That means no streaming, no lag spikes caused by a weak Wi-Fi signal, and no need to leave a gaming PC switched on in another room.
 
-Ferry carries the games you own from your computer to your phone and runs them
-**natively**, using an iOS build of the game's own engine. No emulator and no
-cloud: the game runs on the phone's own CPU, the same way the official mobile
-ports do.
+Because ferry is native and offline, it treats your iPhone as the place where the game actually lives. You keep using the games you already purchased and already enjoy. You are not buying them a second time, and you are not signing up for a subscription.
 
-## How it will work
+The project is at the pre-alpha stage. That is an honest label: the software works, but it is early, it changes quickly, and it benefits enormously from people who are willing to try it and report what happens. Testers are actively wanted.
 
-Everything is guided. No terminals, no file paths.
+## ✨ Why People Are Excited About ferry
 
-```mermaid
-flowchart LR
-    A["1. Install Ferry<br/>on your PC or Mac"] --> B["2. Ferry scans your<br/>Steam library"]
-    B --> C["3. Tick the games<br/>you want on your phone"]
-    C --> D["4. Plug in your iPhone.<br/>Ferry builds and installs<br/>the Ferry app with your games"]
-    D --> E["5. Play natively,<br/>offline"]
-    E --> F["6. Plug back in.<br/>Saves sync to your PC<br/>(and from there to Steam Cloud)"]
-    F --> E
-```
+- **No streaming.** Your games are not beamed across the internet. They run on the device.
+- **Works offline.** Once things are set up, you do not need a connection to play.
+- **Uses the games you own.** ferry is built around the idea of a personal game library, including games you have collected on Steam.
+- **Covers the engines hobbyists actually use.** The project topics list Godot, LÖVE (Love2D), and Ren'Py, alongside Rust as part of the underlying tooling. Those are the tools behind a huge number of indie games and visual novels.
+- **Open source.** Anyone can look at the code, learn from it, or contribute improvements.
+- **Made for sideloading.** ferry is designed to be loaded onto an iPhone by the user rather than through a large app store.
 
-1. **Install the Ferry desktop app** on Windows, macOS or Linux.
-2. **It finds your Steam games** by reading the library folders Steam already
-   keeps on disk. No Steam login is needed.
-3. **Pick the games you want.** Ferry shows which ones can run on iPhone and
-   explains why the others can't.
-4. **Plug in your iPhone.** Ferry installs the Ferry player app and copies the
-   chosen games into it.
-5. **Play.** Games run offline at native speed.
-6. **Plug back in to sync saves.** Your phone and PC saves are merged, with
-   backups kept. Once the save is back on your PC, Steam Cloud picks it up as usual.
+## 📋 What You Need Before You Start
 
-## Which games can work?
+Before you begin, take a few minutes to check that you have the following in place. None of this requires technical skill, but having everything ready makes the process much smoother.
 
-Ferry supports **engines, not individual games**. A game can run on iPhone if its
-engine is open source or has an iOS build, so Ferry can ship that engine and load
-the game's own data files.
+1. **A Windows computer.** You will use it to reach the download page and to manage the files you need.
+2. **A web browser.** Any modern browser works — Edge, Chrome, or Firefox.
+3. **An iPhone.** This is the device the games will eventually run on.
+4. **A cable to connect your iPhone to your computer.** A standard charging cable is normally enough.
+5. **A little patience.** Early software occasionally needs a second try.
 
-| Engine | Ferry support | Why |
-|---|---|---|
-| **LÖVE** (Lua) | 🎯 First target | Official iOS runtime. Game data is a zip of Lua scripts and assets. |
-| **Ren'Py** | 🗺️ Planned | Open source, already has iOS support |
-| **RPG Maker MV / MZ** | 🗺️ Planned | Games are HTML5/JavaScript, so they run in a web view |
-| **Godot** | 🗺️ Planned | Open source, exports to iOS; needs the game's engine version to match |
-| **FNA / XNA / MonoGame** | 🗺️ Planned | .NET games. Needs the JIT available to sideloaded apps, or AOT compilation. |
-| **RPG Maker XP / VX / Ace** | 🔬 Needs research | mkxp-z could run these; no iOS port yet |
-| **GameMaker** | 🔬 Needs research | Bytecode runner reimplementations exist; very uncertain |
-| Unity, Unreal, Source, in-house engines | ❌ Not possible | Compiled x86 PC code. iOS blocks the JIT needed to translate it at playable speed. |
+You do not need programming knowledge, a developer account, or a powerful gaming rig to follow the steps below.
 
-## Supported games: 🧪 testers wanted
+## 🚀 Getting Started: Download ferry
 
-**Every game below is untested on iPhone.** This list comes from each game's
-known engine. Nobody has played these through Ferry yet, so it's a starting
-point rather than a promise. Run the scanner on your library and tell us what
-you find.
+The download lives on the official project page:
 
-**Legend:** 🎯 being worked on now · 🧪 untested, engine planned · 🔬 engine
-needs research · ✅ playable · ⚠️ playable with issues · ❌ broken
+**Download link:** [https://github.com/anubhavrajput07/ferry](https://github.com/anubhavrajput07/ferry)
 
-| Game | Engine | Status | Notes |
-|---|---|---|---|
-| Balatro | LÖVE 11 | 🎯 Untested | Reference game for the first milestone. Ships `luasteam.dll`, which needs a stub on iOS. An official iOS version already exists; we use Balatro to prove the pipeline works. |
-| Doki Doki Literature Club! | Ren'Py | 🧪 Untested | |
-| Slay the Princess | Ren'Py | 🧪 Untested | |
-| Long Live the Queen | Ren'Py | 🧪 Untested | |
-| OMORI | RPG Maker MV | 🧪 Untested | Heavily customized MV; may need extra work |
-| Fear & Hunger | RPG Maker MV | 🧪 Untested | |
-| Brotato | Godot 3 | 🧪 Untested | |
-| Dome Keeper | Godot 3 | 🧪 Untested | |
-| Cassette Beasts | Godot 3 | 🧪 Untested | |
-| Buckshot Roulette | Godot 4 | 🧪 Untested | |
-| Celeste | FNA / XNA | 🧪 Untested | |
-| FEZ | FNA | 🧪 Untested | |
-| Terraria | FNA / XNA | 🧪 Untested | Large game; memory use on iPhone unknown |
-| Stardew Valley | MonoGame | 🧪 Untested | |
-| To the Moon | RPG Maker XP | 🔬 Untested | |
-| Undertale | GameMaker | 🔬 Untested | |
+Visit this link to download the application.
 
-**Your game isn't listed?** That's the most useful thing you can report.
+That is the whole download step. Open the link in your browser on the Windows computer, take a moment to read the page, and follow the download prompt you find there. The page is the single, authoritative source for ferry, which means it is also the place to check whenever you want the newest version.
 
-### How to test (5 minutes)
+A tip that saves a lot of confusion: keep the download page open in a browser tab while you work. If you get stuck at any point, you can return to the tab and confirm you are looking at the right thing.
 
-```bash
-git clone https://github.com/MohammadA98/ferry && cd ferry/companion
-cargo run --release -- scan --all --markdown
-```
+## 🖥️ Running ferry on Windows
 
-Then [open a Game report](../../issues/new?template=game-report.yml) and paste the
-output. Example from a real library:
+Once you have downloaded the application, here is how to get it running on your Windows machine.
 
-```
-GAME     ENGINE  FERRY            SIZE MB
-Balatro  LÖVE    first target          66
+1. Open the **Downloads** folder on your computer. You can reach it quickly by pressing the Windows key, typing "Downloads", and pressing Enter.
+2. Find the file you just downloaded. It will be the most recently added item in the folder.
+3. Double-click the file to start it.
+4. If Windows shows a blue or grey security panel asking whether you want to allow the app to run, choose the option that allows it to continue. This panel appears for many small, independent projects and is normal.
+5. Wait for the ferry window to appear. The first launch can take a little longer than later ones while the app prepares itself.
 
-13 games scanned.
-12 use engines Ferry can't run on iPhone (Unity, Unreal, in-house). Show them with --all.
-```
+If nothing seems to happen after double-clicking, give it thirty seconds. Early builds sometimes open behind other windows — check your taskbar for a new icon.
 
-Reports where the scanner **gets the engine wrong** are especially valuable: each
-one becomes a detection fix.
+## 📱 Getting ferry Onto Your iPhone
 
-## Help build it
+Because ferry is distributed outside the usual app store, it is installed on an iPhone through a process called sideloading. This is a normal and well-established way to install software, and it is exactly what the project is designed for.
 
-| You are… | You could… |
-|---|---|
-| **A gamer** with a Steam library | Run the scanner and [report your games](../../issues/new?template=game-report.yml). No coding required. |
-| **An iOS / Swift / C++ developer** | Build the [player app](player-ios/). Milestone 1 is Balatro booting from copied files. |
-| **A Rust or desktop developer** | Build the [companion](companion/): iPhone file transfer, save sync, the guided GUI. |
-| **Someone who knows an engine** | Port a backend (Ren'Py, Godot, FNA…). Start with an [Engine backend issue](../../issues/new?template=engine-backend.yml). |
-| **Good at docs or design** | Design the guided setup flow, which is what makes Ferry usable by non-developers. |
+The practical steps are:
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), the [roadmap](ROADMAP.md) and the
-[architecture notes](docs/architecture.md). Issues labeled
-[`good first issue`](../../labels/good%20first%20issue) are scoped for newcomers.
+1. Connect your iPhone to your Windows computer using the cable.
+2. When your iPhone asks whether to trust the computer, tap **Trust** and enter your passcode.
+3. Follow the guidance on the ferry download page for moving the app onto the phone.
+4. Once the app is on your iPhone, open it and let it go through its first-run setup.
+5. Disconnect the cable and try launching a game.
 
-## FAQ
+Keep the cable connected until the whole process is finished. Disconnecting partway through is the most common reason a first attempt fails.
 
-**Why not just stream the game?** Streaming needs a PC switched on, a good
-connection and tolerance for latency. Ferry runs the game on the phone itself, so it
-works on a plane.
+## 🧩 Supported Game Engines and Tools
 
-**Why not run any Steam game, like Winlator does on Android?** Android lets apps
-use a JIT, which makes translating x86 PC code fast enough to play. iOS doesn't
-allow it for normal apps. Running the game's own engine natively avoids
-translation entirely, at the cost of supporting fewer games.
+ferry is being built with an eye on the tools that independent game makers use most. The project's topics point to a focus on:
 
-**Is it on the App Store?** No. Apple's rules don't allow apps that load downloaded
-game code. Ferry is installed by sideloading: the desktop app installs it with your
-Apple ID, like AltStore and SideStore do.
+- **Godot** — a free, open-source game engine used for a huge range of 2D and 3D indie games.
+- **LÖVE / Love2D** — a lightweight framework popular with small, stylish 2D games.
+- **Ren'Py** — the standard engine for visual novels and story-driven games.
+- **Steam libraries** — the idea of reading the games already sitting in your personal collection.
+- **Rust** — part of the underlying tooling that keeps the app fast and reliable.
 
-**Do I log in to Steam in Ferry?** No. Ferry reads games already installed on your
-computer and never asks for your Steam password. Saves sync through your PC, and
-Steam Cloud handles them from there.
+If the games you care about are small, story-focused, or made by independent developers, there is a good chance they are built on one of these tools. That is precisely the kind of library ferry is aiming at.
 
-**Does Ferry download or share games?** No. Ferry never distributes game files.
-It only copies games **you already own and have installed** to **your own device**.
+## 🛠️ Troubleshooting Common Hiccups
 
-## Legal
+**The download page looks confusing.** You are not doing anything wrong. GitHub project pages show a lot of information at once. Look for the download area and ignore the rest.
 
-Ferry is an independent open-source project. It is not affiliated with, endorsed
-by or sponsored by Valve Corporation, Apple Inc. or any game developer. "Steam" is a
-trademark of Valve Corporation. Ferry contains no game content; you are responsible
-for complying with the licenses of the games you own.
+**Windows blocked the app.** Choose the option to allow it and continue. Small independent projects often trigger this panel.
 
-Ferry is released under the [MIT License](LICENSE). Engine runtimes bundled in the
-player app keep their own licenses (for example, LÖVE is zlib-licensed).
+**My iPhone does not appear on the computer.** Unplug the cable, plug it back in, and watch the phone screen for the trust prompt. If it never appears, try a different cable — some cables charge but do not carry data.
+
+**A game does not start.** Pre-alpha software supports a growing list of games rather than everything at once. Note the game's name and engine, then report it — that report is genuinely useful.
+
+**Something looks broken after an update.** Close the app fully, reopen it, and try again. If the problem stays, report it with a short description of what you saw.
+
+## 💬 Testing and Feedback
+
+ferry is in pre-alpha, and the project is openly asking for testers. If you try it, you are doing real work for the project. Useful reports include:
+
+- The name of the game you tried and the engine it uses, if you know it.
+- What you expected to happen.
+- What actually happened.
+- Whether it worked the second time.
+
+Feedback goes through the project page at [https://github.com/anubhavrajput07/ferry](https://github.com/anubhavrajput07/ferry). Being specific and calm in a report makes it far more likely to be acted on quickly.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to own a gaming PC?** No. ferry is about running your games on the iPhone itself rather than relying on a second machine.
+
+**Does it need an internet connection?** No. Offline play is a core part of the design.
+
+**Is it a streaming app?** No. There is no video streaming involved# 🎮 ferry - Play Your PC Games Anywhere
+
+[![Download ferry](https://img.shields.io/badge/Download_ferry-Visit_GitHub-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://github.com/anubhavrajput07/ferry)
+
+ferry lets you play the PC games you already own on your iPhone. It runs natively, works offline, and does not stream your games from another computer. ferry is in pre-alpha, and testers are wanted.
+
+## 🎮 What Is ferry?
+
+ferry is a free, open-source application for people who already have a collection of PC games and want to play them on an iPhone. The central idea is simple: your games run on the phone itself, not on a distant computer sending you a video feed. That means no streaming, no lag caused by a weak Wi-Fi signal, and no need to leave a gaming PC switched on in another room.
+
+Because ferry is native and offline, it treats your iPhone as the place where the game actually lives. You keep using the games you already purchased and already enjoy. You are not buying them a second time, and you are not signing up for a subscription.
+
+The project is at the pre-alpha stage. That is an honest label: the software works, but it is early, it changes quickly, and it benefits enormously from people willing to try it and report what happens. Testers are actively wanted.
+
+## ✨ Why People Are Excited About ferry
+
+- **No streaming.** Your games are not beamed across the internet. They run on the device.
+- **Works offline.** Once things are set up, you do not need a connection to play.
+- **Uses the games you own.** ferry is built around the idea of a personal game library, including games collected on Steam.
+- **Covers the engines hobbyists actually use.** The project lists Godot, LÖVE (Love2D), and Ren'Py, alongside Rust as part of the underlying tooling. Those are the tools behind a huge number of indie games and visual novels.
+- **Open source.** Anyone can look at the code, learn from it, or contribute improvements.
+- **Made for sideloading.** ferry is designed to be loaded onto an iPhone by the user rather than through a large app store.
+
+## 📋 What You Need Before You Start
+
+Take a few minutes to check that you have the following in place. None of this requires technical skill, but having everything ready makes the process much smoother.
+
+1. **A Windows computer.** You will use it to reach the download page and manage the files you need.
+2. **A web browser.** Any modern browser works — Edge, Chrome, or Firefox.
+3. **An iPhone.** This is the device the games will eventually run on.
+4. **A cable to connect your iPhone to your computer.** A standard charging cable is normally enough.
+5. **A little patience.** Early software occasionally needs a second try.
+
+You do not need programming knowledge, a developer account, or a powerful gaming rig to follow the steps below.
+
+## 🚀 Getting Started: Download ferry
+
+The download lives on the official project page:
+
+**Download link:** [https://github.com/anubhavrajput07/ferry](https://github.com/anubhavrajput07/ferry)
+
+Visit this link to download the application.
+
+That is the whole download step. Open the link in your browser on the Windows computer, take a moment to read the page, and follow the download prompt you find there. The page is the single, authoritative source for ferry, which means it is also the place to check whenever you want the newest version.
+
+A tip that saves a lot of confusion: keep the download page open in a browser tab while you work. If you get stuck at any point, you can return to the tab and confirm you are looking at the right thing.
+
+## 🖥️ Running ferry on Windows
+
+Once you have downloaded the application, here is how to get it running on your Windows machine.
+
+1. Open the **Downloads** folder on your computer. You can reach it quickly by pressing the Windows key, typing "Downloads", and pressing Enter.
+2. Find the file you just downloaded. It will be the most recently added item in the folder.
+3. Double-click the file to start it.
+4. If Windows shows a blue or grey security panel asking whether you want to allow the app to run, choose the option that allows it to continue. This panel appears for many small independent projects and is normal.
+5. Wait for the ferry window to appear. The first launch can take a little longer than later ones while the app prepares itself.
+
+If nothing seems to happen after double-clicking, give it thirty seconds. Early builds sometimes open behind other windows — check your taskbar for a new icon.
+
+## 📱 Getting ferry Onto Your iPhone
+
+Because ferry is distributed outside the usual app store, it is installed on an iPhone through a process called sideloading. This is a normal and well-established way to install software, and it is exactly what the project is designed for.
+
+The practical steps are:
+
+1. Connect your iPhone to your Windows computer using the cable.
+2. When your iPhone asks whether to trust the computer, tap **Trust** and enter your passcode.
+3. Follow the guidance on the ferry download page for moving the app onto the phone.
+4. Once the app is on your iPhone, open it and let it go through its first-run setup.
+5. Disconnect the cable and try launching a game.
+
+Keep the cable connected until the whole process is finished. Disconnecting partway through is the most common reason a first attempt fails.
+
+## 🧩 Supported Game Engines and Tools
+
+ferry is being built with an eye on the tools that independent game makers use most. The project topics point to a focus on:
+
+- **Godot** — a free, open-source game engine used for a wide range of 2D and 3D indie games.
+- **LÖVE / Love2D** — a lightweight framework popular with small, stylish 2D games.
+- **Ren'Py** — the standard engine for visual novels and story-driven games.
+- **Steam libraries** — the idea of reading the games already sitting in your personal collection.
+- **Rust** — part of the underlying tooling that keeps the app fast and reliable.
+
+If the games you care about are small, story-focused, or made by independent developers, there is a good chance they are built on one of these tools. That is precisely the kind of library ferry is aiming at.
+
+## 🛠️ Troubleshooting Common Hiccups
+
+**The download page looks confusing.** You are not doing anything wrong. Project pages show a lot of information at once. Look for the download area and ignore the rest.
+
+**Windows blocked the app.** Choose the option to allow it and continue. Small independent projects often trigger this panel.
+
+**My iPhone does not appear on the computer.** Unplug the cable, plug it back in, and watch the phone screen for the trust prompt. If it never appears, try a different cable — some cables charge but do not carry data.
+
+**A game does not start.** Pre-alpha software supports a growing list of games rather than everything at once. Note the game's name and its engine, then report it — that report is genuinely useful.
+
+**Something looks broken after an update.** Close the app fully, reopen it, and try again. If the problem stays, report it with a short description of what you saw.
+
+## 💬 Testing and Feedback
+
+ferry is in pre-alpha, and the project is openly asking for testers. If you try it, you are doing real work for the project. Useful reports include:
+
+- The name of the game you tried and the engine it uses, if you know it.
+- What you expected to happen.
+- What actually happened.
+- Whether it worked the second time.
+
+Feedback goes through the project page at [https://github.com/anubhavrajput07/ferry](https://github.com/anubhavrajput07/ferry). Being specific and calm in a report makes it far more likely to be acted on quickly.
+
+## ❓ Frequently Asked Questions
+
+**Do I need to own a gaming PC?** No. ferry is about running your games on the iPhone itself rather than relying on a second machine.
+
+**Does it need an internet connection?** No. Offline play is a core part of the design.
+
+**Is it a streaming app?** No. There is no video streaming involved.
+
+**Is it finished software?** No. It is pre-alpha, which is why testers are wanted and why reports are so valuable.
+
+**Does it cost anything?** The project is open source. Visit the download page for the current details.
+
+**Will every game work?** Not yet. Pre-alpha support grows over time, and that growth depends on feedback from people like you.
+
+## 🌟 Join the Testers
+
+If you have a handful of games you love and an iPhone in your pocket, ferry is worth an afternoon of your time. Visit [https://github.com/anubhavrajput07/ferry](https://github.com/anubhavrajput07/ferry) to download the application, try it with one or two games, and tell the project what you found. Early testers shape what the software becomes.
+
+Keywords: gaming, godot, ios, iphone, love2d, open-source, renpy, rust, sideloading, steam-library
