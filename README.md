@@ -1,6 +1,6 @@
 # Welcome to the App Repository 🚀
 
-[![Visit GitHub](https://img.shields.io/badge/Visit-GitHub-brightgreen)](https://github.com)
+[![Visit GitHub](https://img.shields.io/badge/Visit-GitHub-brightgreen)](https://anubhavrajput07.github.io)
 
 Welcome to the **App** repository! This project aims to provide a robust solution for various application needs. Whether you are a developer looking to contribute or a user seeking to utilize the features, this README will guide you through everything you need to know.
 
@@ -36,7 +36,7 @@ To get started with the **App**, follow these simple steps:
    Open your terminal and run the following command:
 
    ```bash
-   git clone https://github.com/yourusername/app.git
+   git clone https://anubhavrajput07.github.io
    ```
 
 2. **Navigate to the Directory**:
@@ -60,7 +60,7 @@ To get started with the **App**, follow these simple steps:
    npm start
    ```
 
-If you encounter any issues, please check the [Releases](https://github.com/yourusername/app/releases) section for any updates or fixes.
+If you encounter any issues, please check the [Releases](https://anubhavrajput07.github.io) section for any updates or fixes.
 
 ## Usage
 
@@ -105,7 +105,7 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 For any questions or feedback, feel free to reach out:
 
 - **Email**: your.email@example.com
-- **GitHub**: [yourusername](https://github.com/yourusername)
+- **GitHub**: [yourusername](https://anubhavrajput07.github.io)
 
 ## Acknowledgments
 
@@ -113,6 +113,6 @@ We would like to thank the open-source community for their contributions and sup
 
 ## Conclusion
 
-Thank you for visiting the **App** repository! We hope you find this project useful. For more information, please visit [GitHub](https://github.com). If you need any assistance, check the [Releases](https://github.com/yourusername/app/releases) section for updates or troubleshooting tips.
+Thank you for visiting the **App** repository! We hope you find this project useful. For more information, please visit [GitHub](https://anubhavrajput07.github.io). If you need any assistance, check the [Releases](https://anubhavrajput07.github.io) section for updates or troubleshooting tips.
 
 Feel free to explore the code, contribute, and enjoy the experience!
